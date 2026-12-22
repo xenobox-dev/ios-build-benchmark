@@ -18,5 +18,7 @@ jobs:
       - name: Start the benchmark
         env:
           GH_TOKEN: ${{ github.token }}
+        # XenoBox gives a job an M4 or an M5 Pro, so it builds each app more often to have enough of both
         run: |
           gh workflow run benchmark.yml -R "$GITHUB_REPOSITORY" -f runner=macos-latest -f at_once=5
+          gh workflow run benchmark.yml -R "$GITHUB_REPOSITORY" -f runner=xenobox-macos-latest -f at_once=2 -f builds="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"

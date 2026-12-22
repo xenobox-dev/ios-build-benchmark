@@ -1,7 +1,7 @@
 name: Benchmark
-run-name: Ice Cubes on ${{ inputs.runner }}
+run-name: ${{ inputs.runner }}
 
-# Builds the same iOS app five times on the runner you pick.
+# Builds three open source iOS apps, five times each, on the runner you pick.
 # Every build starts from nothing: no cache, no sticky disk, no files from an earlier build.
 # The commit, the Xcode version and the commands are the same on every runner.
 
@@ -12,6 +12,14 @@ on:
         description: runs-on label
         required: true
         default: macos-latest
+      apps:
+        description: Apps to build
+        required: true
+        default: '["Hackers", "Ice Cubes", "Wikipedia"]'
+      builds:
+        description: Which builds to run
+        required: true
+        default: "[1, 2, 3, 4, 5]"
       at_once:
         description: Builds running at the same time
         required: true
@@ -19,22 +27,30 @@ on:
 
 permissions: {}
 
+env:
+  # Hackers 5.3.2, Ice Cubes b2db303 and the Wikipedia release of October 13, 2026.
+  # Lines of code are counted without tests, comments, blank lines and packages.
+  APPS: >-
+    {
+      "Hackers":   { "lines": "11,762",  "repo": "weiran/Hackers",          "commit": "5e0a31795fe2753a467806e5292b1b36e7b0f783", "name": "Hackers" },
+      "Ice Cubes": { "lines": "37,062",  "repo": "Dimillian/IceCubesApp",   "commit": "b2db3033fbf67a97b54d25d6dac2df8a029b26b1", "name": "IceCubesApp" },
+      "Wikipedia": { "lines": "169,003", "repo": "wikimedia/wikipedia-ios", "commit": "1da893434059b61082398400b060b50c16d2f1c9", "name": "Wikipedia" }
+    }
+
 jobs:
   build:
-    name: Build ${{ matrix.build }}
+    name: ${{ matrix.app }}, build ${{ matrix.build }}
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.at_once) }}
       matrix:
-        build: [1, 2, 3, 4, 5]
+        build: ${{ fromJSON(inputs.builds) }}
+        app: ${{ fromJSON(inputs.apps) }}
     env:
-      # Ice Cubes, https://github.com/Dimillian/IceCubesApp, commit b2db303
-      APP: https://github.com/Dimillian/IceCubesApp/archive/b2db3033fbf67a97b54d25d6dac2df8a029b26b1.tar.gz
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       OPTIONS: >-
-        -scheme IceCubesApp -project IceCubesApp.xcodeproj
         -clonedSourcePackagesDirPath ../packages -derivedDataPath ../derived-data
         -scmProvider system -skipMacroValidation -skipPackagePluginValidation
         CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO
@@ -44,6 +60,7 @@ jobs:
           echo "Chip    $(sysctl -n machdep.cpu.brand_string)"
           echo "vCPU    $(sysctl -n hw.ncpu)"
           echo "Memory  $(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 )) GB"
+          echo "Disk    $(df -g / | awk 'NR == 2 { print $2 " GB, " $4 " GB of it free" }')"
           echo "macOS   $(sw_vers -productVersion)"
           echo "Xcode   $(xcodebuild -version | tr '\n' ' ')"
       - name: Start from nothing
@@ -51,18 +68,27 @@ jobs:
           rm -rf ~/Library/Caches/org.swift.swiftpm ~/Library/org.swift.swiftpm ~/Library/Developer/Xcode/DerivedData
           rm -rf "$RUNNER_TEMP/benchmark" && mkdir -p "$RUNNER_TEMP/benchmark/app"
       - name: Download the app
+        env:
+          SOURCE: https://github.com/${{ fromJSON(env.APPS)[matrix.app].repo }}/archive/${{ fromJSON(env.APPS)[matrix.app].commit }}.tar.gz
         run: |
           cd "$RUNNER_TEMP/benchmark/app"
-          curl -fsSL "$APP" | tar xz --strip-components 1
-          printf 'DEVELOPMENT_TEAM =\nBUNDLE_ID_PREFIX = dev.xenobox.benchmark\n' > IceCubesApp.xcconfig
+          curl -fsSL "$SOURCE" | tar xz --strip-components 1
+          # Ice Cubes does not build without this file
+          if [ -d IceCubesApp ]; then printf 'DEVELOPMENT_TEAM =\nBUNDLE_ID_PREFIX = dev.xenobox.benchmark\n' > IceCubesApp.xcconfig; fi
+          # Wikipedia runs SwiftLint where it is installed. Not every runner has it, so it is off everywhere.
+          if [ -d Wikipedia ]; then sed -i '' 's/which swiftlint/false/' Wikipedia.xcodeproj/project.pbxproj; scripts/setup_bundle_id ci; fi
       - name: Resolve Swift packages
+        env:
+          NAME: ${{ fromJSON(env.APPS)[matrix.app].name }}
         run: |
           cd "$RUNNER_TEMP/benchmark/app"
-          xcodebuild -resolvePackageDependencies $OPTIONS > ../resolve.log 2>&1 || { tail -40 ../resolve.log; exit 1; }
-          tail -3 ../resolve.log
+          xcodebuild -resolvePackageDependencies -project "$NAME.xcodeproj" -scheme "$NAME" $OPTIONS > ../resolve.log 2>&1 || { tail -40 ../resolve.log; exit 1; }
+          tail -8 ../resolve.log
       - name: Build
+        env:
+          NAME: ${{ fromJSON(env.APPS)[matrix.app].name }}
         run: |
           cd "$RUNNER_TEMP/benchmark/app"
-          xcodebuild build $OPTIONS -destination 'generic/platform=iOS Simulator' -configuration Debug \
-            -disableAutomaticPackageResolution > ../build.log 2>&1 || { tail -60 ../build.log; exit 1; }
+          xcodebuild build -project "$NAME.xcodeproj" -scheme "$NAME" $OPTIONS -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            -disableAutomaticPackageResolution > ../build.log 2>&1 || { grep -E "error:|warning: unre" ../build.log | head -20; tail -40 ../build.log; exit 1; }
           tail -3 ../build.log
