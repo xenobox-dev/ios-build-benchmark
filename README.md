@@ -16,8 +16,8 @@ Lines of code are counted without tests, comments, blank lines and packages.
 
 - The commit of the app, the Xcode version (26.6) and the commands.
 - Every build starts from nothing: no cache, no sticky disk, no files from an earlier build.
-- Every app is built at least five times. We quote the median.
-- The time is the whole job, as GitHub shows it on the run page. Waiting for a machine is not in it.
+- We quote the median of every build that finished that day, on GitHub at least five for each app. Of an even number there are two in the middle, then we take the one that is worse for XenoBox.
+- The time is the whole job, as GitHub shows it on the run page. Waiting for a machine is not in it. When a service had no machine for a build, we asked for it again.
 
 The first step of every job prints the chip, vCPU, memory and free disk of its machine. XenoBox gives a job an M4 or an M5 Pro, so we quote the two apart.
 
