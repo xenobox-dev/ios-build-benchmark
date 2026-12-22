@@ -21,6 +21,16 @@ Lines of code are counted without tests, comments, blank lines and packages.
 
 The first step of every job prints the chip, vCPU, memory and free disk of its machine. XenoBox gives a job an M4 or an M5 Pro, so we quote the two apart.
 
+## The builds after the first one
+
+Most builds of a real project are not the first one. Three forks answer how long those take: each builds the last six commits of its app that changed Swift code, one after the other, as if they had been pushed one by one.
+
+- [Hackers](https://github.com/xenobox-dev/benchmark-hackers/actions)
+- [Ice Cubes](https://github.com/xenobox-dev/benchmark-ice-cubes/actions)
+- [Wikipedia](https://github.com/xenobox-dev/benchmark-wikipedia/actions)
+
+On GitHub they use a [cache step made for Xcode](https://github.com/irgaly/xcode-cache). XenoBox keeps the files of the last build by itself, so there is no step to add.
+
 ## What is different
 
 The machines. GitHub, XenoBox and other services give a job a different chip, vCPU and memory, and ask a different price per minute. That is why we compare the time and the cost of a build, not only the price per minute.
