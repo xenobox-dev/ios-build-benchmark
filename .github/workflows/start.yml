@@ -2,11 +2,18 @@ name: Start
 
 # Runs the benchmark again on each runner when the benchmark changes,
 # so the results always belong to the version you are reading.
+# Started by hand it asks again for builds that never got a machine, or adds builds on XenoBox.
 
 on:
   push:
     branches: [main]
     paths: [".github/workflows/**"]
+  workflow_dispatch:
+    inputs:
+      again:
+        description: Id of a run in which some builds never got a machine
+      builds:
+        description: Builds to add on XenoBox, for example [13, 14, 15]
 
 permissions:
   actions: write
@@ -18,7 +25,16 @@ jobs:
       - name: Start the benchmark
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AGAIN: ${{ inputs.again }}
+          BUILDS: ${{ inputs.builds }}
         # XenoBox gives a job an M4 or an M5 Pro, so it builds each app more often to have enough of both
         run: |
-          gh workflow run benchmark.yml -R "$GITHUB_REPOSITORY" -f runner=macos-latest -f at_once=5
-          gh workflow run benchmark.yml -R "$GITHUB_REPOSITORY" -f runner=xenobox-macos-latest -f at_once=2 -f builds="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+          if [ -n "$AGAIN" ]; then
+            gh run rerun "$AGAIN" --failed
+          elif [ -n "$BUILDS" ]; then
+            gh workflow run benchmark.yml -f runner=xenobox-macos-latest -f at_once=2 -f builds="$BUILDS"
+          else
+            gh workflow run benchmark.yml -f runner=macos-latest -f at_once=5
+            gh workflow run benchmark.yml -f runner=xenobox-macos-latest -f at_once=2 -f builds="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+          fi
