@@ -1,0 +1,23 @@
+.github/workflows/benchmark.yml
+  s_4d891f03c023c6::t_fcd5b505459364 2,4,15-22,30-39,42,44,49-50,63,71-72,75-79,81-82,85-86,88-89,92-93
+.github/workflows/start.yml
+  s_4d891f03c023c6::t_eaba3c40572371 21,24
+README.md
+  s_4d891f03c023c6::t_27efd6410ac687 3,5,7-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ff641378a397ebbadf3e077d7332100aaf8e38b9",
+  "prompts": {},
+  "sessions": {
+    "s_4d891f03c023c6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a9e78166-9f2c-4477-aa92-286e38231f20",
+        "model": "unknown"
+      },
+      "human_author": "XenoBox <help@xenobox.dev>"
+    }
+  }
+}
