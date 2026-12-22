@@ -17,6 +17,7 @@ Lines of code are counted without tests, comments, blank lines and packages.
 - The commit of the app, the Xcode version (26.6) and the commands.
 - Every build starts from nothing: no cache, no sticky disk, no files from an earlier build.
 - We quote the median of every build that finished that day, on GitHub at least five for each app. Of an even number there are two in the middle, then we take the one that is worse for XenoBox.
+- One build has no time: [Ice Cubes, build 24](https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/50979827992/job/157385008833) on XenoBox. The download of the app's source broke off after 20 seconds, before anything was built.
 - The time is the whole job, as GitHub shows it on the run page. Waiting for a machine is not in it. When a service had no machine for a build, we asked for it again.
 
 The first step of every job prints the chip, vCPU, memory and free disk of its machine. XenoBox gives a job an M4 or an M5 Pro, so we quote the two apart.
