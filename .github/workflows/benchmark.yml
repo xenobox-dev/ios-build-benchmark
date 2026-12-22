@@ -1,0 +1,68 @@
+name: Benchmark
+run-name: Ice Cubes on ${{ inputs.runner }}
+
+# Builds the same iOS app five times on the runner you pick.
+# Every build starts from nothing: no cache, no sticky disk, no files from an earlier build.
+# The commit, the Xcode version and the commands are the same on every runner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label
+        required: true
+        default: macos-latest
+      at_once:
+        description: Builds running at the same time
+        required: true
+        default: "1"
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build ${{ matrix.build }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.at_once) }}
+      matrix:
+        build: [1, 2, 3, 4, 5]
+    env:
+      # Ice Cubes, https://github.com/Dimillian/IceCubesApp, commit b2db303
+      APP: https://github.com/Dimillian/IceCubesApp/archive/b2db3033fbf67a97b54d25d6dac2df8a029b26b1.tar.gz
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      OPTIONS: >-
+        -scheme IceCubesApp -project IceCubesApp.xcodeproj
+        -clonedSourcePackagesDirPath ../packages -derivedDataPath ../derived-data
+        -scmProvider system -skipMacroValidation -skipPackagePluginValidation
+        CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO
+    steps:
+      - name: Show the machine
+        run: |
+          echo "Chip    $(sysctl -n machdep.cpu.brand_string)"
+          echo "vCPU    $(sysctl -n hw.ncpu)"
+          echo "Memory  $(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 )) GB"
+          echo "macOS   $(sw_vers -productVersion)"
+          echo "Xcode   $(xcodebuild -version | tr '\n' ' ')"
+      - name: Start from nothing
+        run: |
+          rm -rf ~/Library/Caches/org.swift.swiftpm ~/Library/org.swift.swiftpm ~/Library/Developer/Xcode/DerivedData
+          rm -rf "$RUNNER_TEMP/benchmark" && mkdir -p "$RUNNER_TEMP/benchmark/app"
+      - name: Download the app
+        run: |
+          cd "$RUNNER_TEMP/benchmark/app"
+          curl -fsSL "$APP" | tar xz --strip-components 1
+          printf 'DEVELOPMENT_TEAM =\nBUNDLE_ID_PREFIX = dev.xenobox.benchmark\n' > IceCubesApp.xcconfig
+      - name: Resolve Swift packages
+        run: |
+          cd "$RUNNER_TEMP/benchmark/app"
+          xcodebuild -resolvePackageDependencies $OPTIONS > ../resolve.log 2>&1 || { tail -40 ../resolve.log; exit 1; }
+          tail -3 ../resolve.log
+      - name: Build
+        run: |
+          cd "$RUNNER_TEMP/benchmark/app"
+          xcodebuild build $OPTIONS -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            -disableAutomaticPackageResolution > ../build.log 2>&1 || { tail -60 ../build.log; exit 1; }
+          tail -3 ../build.log

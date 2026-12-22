@@ -1,0 +1,22 @@
+name: Start
+
+# Runs the benchmark again on each runner when the benchmark changes,
+# so the results always belong to the version you are reading.
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/**"]
+
+permissions:
+  actions: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run benchmark.yml -R "$GITHUB_REPOSITORY" -f runner=macos-latest -f at_once=5
