@@ -1,0 +1,52 @@
+app,build,runner,chip,memory,macos,cache,seconds,started_at,job
+Hackers,1,macos-latest,M1,7 GB,26.7.3,none,165,2026-12-25T15:07:59Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682612
+Hackers,2,macos-latest,M1,7 GB,26.7.3,none,165,2026-12-25T16:30:30Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682706
+Hackers,3,macos-latest,M1,7 GB,26.7.3,none,182,2026-12-25T14:12:49Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196683043
+Hackers,4,macos-latest,M1,7 GB,26.7.3,none,151,2026-12-25T14:24:08Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682707
+Hackers,5,macos-latest,M1,7 GB,26.7.3,none,199,2026-12-25T14:41:42Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682957
+Hackers,1,xenobox-macos-latest,M4,14 GB,27.2.1,none,60,2026-12-25T14:12:17Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466240
+Hackers,2,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,49,2026-12-25T14:15:00Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466160
+Hackers,3,xenobox-macos-latest,M4,14 GB,27.2.1,none,54,2026-12-25T14:18:35Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133465910
+Hackers,4,xenobox-macos-latest,M4,14 GB,27.2.1,none,55,2026-12-25T14:22:15Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466210
+Hackers,5,xenobox-macos-latest,M4,14 GB,27.2.1,none,54,2026-12-25T14:26:09Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468321
+Hackers,6,xenobox-macos-latest,M4,14 GB,27.2.1,none,54,2026-12-25T14:29:27Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468496
+Hackers,7,xenobox-macos-latest,M4,14 GB,27.2.1,none,56,2026-12-25T14:32:46Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468335
+Hackers,8,xenobox-macos-latest,M4,14 GB,27.2.1,none,55,2026-12-25T14:36:24Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468522
+Hackers,9,xenobox-macos-latest,M4,14 GB,27.2.1,none,54,2026-12-25T14:40:28Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470575
+Hackers,10,xenobox-macos-latest,M4,14 GB,27.2.1,none,54,2026-12-25T14:43:29Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470539
+Hackers,11,xenobox-macos-latest,M4,14 GB,27.2.1,none,60,2026-12-25T14:47:46Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470531
+Hackers,12,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,55,2026-12-25T14:51:07Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133472126
+Ice Cubes,1,macos-latest,M1,7 GB,26.7.3,none,544,2026-12-25T15:08:00Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196681664
+Ice Cubes,2,macos-latest,M1,7 GB,26.7.3,none,476,2026-12-25T15:27:06Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196716314
+Ice Cubes,3,macos-latest,M1,7 GB,26.7.3,none,410,2026-12-25T14:12:15Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682789
+Ice Cubes,4,macos-latest,M1,7 GB,26.7.3,none,534,2026-12-25T15:50:48Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682691
+Ice Cubes,5,macos-latest,M1,7 GB,26.7.3,none,651,2026-12-25T14:45:04Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196683791
+Ice Cubes,1,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,158,2026-12-25T14:12:20Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466203
+Ice Cubes,2,xenobox-macos-latest,M4,14 GB,27.2.1,none,161,2026-12-25T14:15:51Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466131
+Ice Cubes,3,xenobox-macos-latest,M4,14 GB,27.2.1,none,160,2026-12-25T14:19:32Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466245
+Ice Cubes,4,xenobox-macos-latest,M4,22 GB,27.2.1,none,182,2026-12-25T14:23:04Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466269
+Ice Cubes,5,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,154,2026-12-25T14:26:51Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468466
+Ice Cubes,6,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,140,2026-12-25T14:30:23Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468587
+Ice Cubes,7,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,157,2026-12-25T14:33:45Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468438
+Ice Cubes,8,xenobox-macos-latest,M4,22 GB,27.2.1,none,193,2026-12-25T14:37:12Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470200
+Ice Cubes,9,xenobox-macos-latest,M4,14 GB,27.2.1,none,162,2026-12-25T14:40:45Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470522
+Ice Cubes,10,xenobox-macos-latest,M4,22 GB,27.2.1,none,198,2026-12-25T14:44:25Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470529
+Ice Cubes,11,xenobox-macos-latest,M4,14 GB,27.2.1,none,166,2026-12-25T14:48:19Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470745
+Ice Cubes,12,xenobox-macos-latest,M4,14 GB,27.2.1,none,159,2026-12-25T14:51:54Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133472097
+Wikipedia,1,macos-latest,M1,7 GB,26.7.3,none,565,2026-12-25T13:42:47Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196716630
+Wikipedia,2,macos-latest,M1,7 GB,26.7.3,none,492,2026-12-25T17:02:35Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196681541
+Wikipedia,3,macos-latest,M1,7 GB,26.7.3,none,525,2026-12-25T15:45:05Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682715
+Wikipedia,4,macos-latest,M1,7 GB,26.7.3,none,525,2026-12-25T15:53:53Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196682766
+Wikipedia,5,macos-latest,M1,7 GB,26.7.3,none,630,2026-12-25T16:38:18Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51791101195/job/160196683522
+Wikipedia,1,xenobox-macos-latest,M4,14 GB,27.2.1,none,183,2026-12-25T14:13:37Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466120
+Wikipedia,2,xenobox-macos-latest,M4,14 GB,27.2.1,none,193,2026-12-25T14:16:43Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466382
+Wikipedia,3,xenobox-macos-latest,M4,14 GB,27.2.1,none,183,2026-12-25T14:19:59Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466157
+Wikipedia,4,xenobox-macos-latest,M4,14 GB,27.2.1,none,189,2026-12-25T14:23:31Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133466483
+Wikipedia,5,xenobox-macos-latest,M4,14 GB,27.2.1,none,189,2026-12-25T14:27:20Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468544
+Wikipedia,6,xenobox-macos-latest,M4,14 GB,27.2.1,none,182,2026-12-25T14:30:42Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468494
+Wikipedia,7,xenobox-macos-latest,M5 Pro,11 GB,27.2.1,none,187,2026-12-25T14:34:02Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133468364
+Wikipedia,8,xenobox-macos-latest,M4,14 GB,27.2.1,none,188,2026-12-25T14:37:35Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470437
+Wikipedia,9,xenobox-macos-latest,M4,14 GB,27.2.1,none,187,2026-12-25T14:41:24Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470597
+Wikipedia,10,xenobox-macos-latest,M4,14 GB,27.2.1,none,189,2026-12-25T14:44:44Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133470550
+Wikipedia,11,xenobox-macos-latest,M4,14 GB,27.2.1,none,183,2026-12-25T14:48:48Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133471903
+Wikipedia,12,xenobox-macos-latest,M4,14 GB,27.2.1,none,187,2026-12-25T14:52:23Z,https://github.com/xenobox-dev/ios-build-benchmark/actions/runs/51797705568/job/160133472223
